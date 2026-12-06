@@ -19,6 +19,8 @@
   var ctx = cv.getContext('2d');
   var errs = [];
   window.__errs = errs;
+  /* Skolappar's snippet (kotten.js from skolappar.org): anonymous counts of rounds for class mode */
+  var report = function (name, value) { if (window.skolappar) window.skolappar.event(name, value); };
 
   var COL = {
     wall1: '#eaf3e2', wall2: '#d6e6c8',
@@ -689,6 +691,7 @@
     }
     if (G.fas === 'mata' && G.lagt === 0 && G.tid > 9 && G.said !== G.ri) {
       G.said = G.ri;
+      report('hint');
       say('Lägg klossarna kant i kant.', true);
     }
   }
@@ -713,6 +716,7 @@
   function startSpel() {
     G.fas = 'gissa'; G.ri = 0; G.giss = 0; G.lagt = 0; G.val = [];
     G.stjarnor = 0; G.tid = 0; G.said = -1; G.klarT = 0;
+    report('round_start');
     layout();
     say(fraga(SAKER[0]), true);
   }
@@ -755,6 +759,7 @@
     G.ri++;
     G.lagt = 0; G.giss = 0; G.tid = 0; G.said = -1;
     if (G.ri >= SAKER.length) {
+      report('round_done', Math.round(G.stjarnor * 100 / SAKER.length));
       G.fas = 'fest';
       G.ri = SAKER.length - 1;
       layout();
@@ -800,7 +805,7 @@
       return;
     }
     if (G.fas === 'fest') {
-      if (iCirc(p, L.igen)) { G.fas = 'gissa'; G.ri = 0; G.giss = 0; G.lagt = 0; G.stjarnor = 0; G.tid = 0; G.said = -1; layout(); say(fraga(SAKER[0]), true); return; }
+      if (iCirc(p, L.igen)) { G.fas = 'gissa'; G.ri = 0; G.giss = 0; G.lagt = 0; G.stjarnor = 0; G.tid = 0; G.said = -1; report('round_start'); layout(); say(fraga(SAKER[0]), true); return; }
       for (var i = 0; i < L.festKort.length; i++) {
         if (iRekt(p, L.festKort[i])) {
           var s = SAKER[L.festKort[i].i];
