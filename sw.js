@@ -1,5 +1,5 @@
 /* Mät med klossar — offline efter första besöket. */
-const CACHE = 'kotten-matklossar-v8';
+const CACHE = 'kotten-matklossar-v9';
 const ASSETS = [
   "index.html", "app.js", "kotten.js", "kotten/hej-utan.svg", "sma-ljud.js", "larare.html",
   "manifest.webmanifest", "icon-180.png",
